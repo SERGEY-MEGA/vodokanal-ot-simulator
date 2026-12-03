@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf2f6">
+  <title>НС-01 · Безопасный Водоканал</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e4f4f0'/%3E%3Cpath d='M16 5c-3 5-7 9-7 14a7 7 0 0 0 14 0c0-5-4-9-7-14Z' fill='none' stroke='%23006a62' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="console">
+    <header class="masthead">
+      <div class="identity">
+        <svg class="brand" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8"/><path d="M18 7c-3 5-7 9-7 14a7 7 0 0 0 14 0c0-5-4-9-7-14Z"/><path d="M14 22c1 2 2 3 4 3"/></svg>
+        <div><h1>Водоканал <span> / </span> НС‑01</h1><p>Учебная АСУ ТП · КИИ РФ</p></div>
+      </div>
+      <div class="shift">
+        <span id="station-state" class="signal" data-tone="good">Штатный режим</span>
+        <time id="clock" aria-label="Время симуляции">00:00</time>
+        <button id="pause" type="button" class="quiet" aria-pressed="false">Пауза</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel station" aria-labelledby="station-title">
+        <header class="panel-head"><h2 id="station-title">Насосная станция</h2><span id="plant-mode" class="code">ПЛК‑01 · Автоматика</span></header>
+        <div class="plant">
+          <svg class="process" viewBox="0 0 600 214" role="img" aria-labelledby="process-title process-desc">
+            <title id="process-title">Мнемосхема станции НС‑01</title>
+            <desc id="process-desc">Резервуар подаёт воду через рабочий насос Н1 в городскую сеть. Насос Н2 в резерве.</desc>
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" class="process-grid"/></pattern>
+            </defs>
+            <rect width="600" height="214" fill="url(#grid)"/>
+            <text x="84" y="38" text-anchor="middle" class="svg-caption">РЕЗЕРВУАР Р‑01</text>
+            <text x="506" y="38" text-anchor="middle" class="svg-caption">ГОРОДСКАЯ СЕТЬ</text>
+            <path class="pipe" d="M134 114H192V79H400V114H548M192 114v53h208v-53"/>
+            <path class="flow" d="M134 114H192V79H400V114H548"/>
+            <rect class="tank" x="30" y="53" width="107" height="123" rx="7"/>
+            <rect id="tank-fill" class="water" x="36" y="89" width="95" height="81" rx="3"/>
+            <path class="tank-scale" d="M38 81h10m-10 20h10m-10 20h10m-10 20h10m-10 20h10"/>
+            <text id="svg-level" x="85" y="132" text-anchor="middle" class="svg-value">72%</text>
+            <g class="pump" data-on="true" transform="translate(294 79)">
+              <circle r="24"/><path d="M-7 -10L13 0-7 10Z"/>
+              <text y="-32" text-anchor="middle" class="svg-caption">Н‑01</text>
+            </g>
+            <g class="pump" data-on="false" transform="translate(294 167)">
+              <circle r="24"/><path d="M-7 -10L13 0-7 10Z"/>
+              <text y="41" text-anchor="middle" class="svg-caption">Н‑02</text>
+            </g>
+            <path class="outlet" d="M484 106l9 8-9 8m16-16 9 8-9 8m16-16 9 8-9 8"/>
+            <circle class="sensor" cx="444" cy="114" r="6"/>
+            <path class="sensor-link" d="M444 105V77h33"/>
+            <text x="480" y="81" class="svg-caption">ДАТЧИК</text>
+            <text id="svg-pressure" x="479" y="155" class="svg-value">4,2 бар</text>
+          </svg>
+        </div>
+        <dl class="metrics" aria-label="Последняя телеметрия диспетчера">
+          <div><dt>Давление</dt><dd><span id="pressure">4,2</span> <small>бар</small></dd></div>
+          <div><dt>Расход</dt><dd><span id="flow">312</span> <small>м³/ч</small></dd></div>
+          <div><dt>Уровень</dt><dd><span id="level">72</span> <small>%</small></dd></div>
+          <div><dt>Пакет в ЦДП</dt><dd id="packet" class="packet" data-tone="good">Свежий</dd></div>
+        </dl>
+        <div class="channels" aria-label="Каналы связи">
+          <div><span id="fiber" class="signal" data-tone="good">Оптика</span><strong id="fiber-state">Активна</strong></div>
+          <div><span id="lte" class="signal" data-tone="muted">LTE</span><strong id="lte-state">Резерв</strong></div>
+          <div><span id="radio" class="signal" data-tone="muted">Рация</span><strong id="radio-state">Готова</strong></div>
+        </div>
+      </section>
+
+      <section class="panel training" aria-labelledby="training-title">
+        <header class="panel-head"><h2 id="training-title">Учение</h2><button id="reset" type="button" class="quiet">Сброс</button></header>
+        <div class="run-control">
+          <select id="scenario" aria-label="Сценарий учения">
+            <optgroup label="Модель угроз">
+              <option value="access">С1 · Сессия подрядчика</option>
+              <option value="change">С2 · Изменение ПЛК</option>
+              <option value="trust" selected>С3 · Недоверенный узел</option>
+              <option value="supply">С4 · Поставка ПО</option>
+              <option value="office">С5 · Вымогатель в офисе</option>
+            </optgroup>
+            <optgroup label="Проверки связи">
+              <option value="reserve">П2 · Отказ оптики</option>
+              <option value="outage">П3 · Потеря связи</option>
+            </optgroup>
+          </select>
+          <button type="button" id="run" class="primary"><span aria-hidden="true">▶</span> Пуск</button>
+        </div>
+        <div id="incident" class="incident" data-tone="muted" role="status" aria-atomic="true">
+          <div><span id="rule" class="rule">М5</span><strong id="incident-title">Готов к пуску</strong></div>
+          <p id="incident-detail">Станция сверяет доверие к узлу и право на удалённую команду.</p>
+        </div>
+        <ol class="phases" aria-label="Ход учения" id="phases" data-phase="idle">
+          <li data-stage="running">Воздействие</li><li data-stage="responding">Защита</li><li data-stage="done">Разбор смены</li>
+        </ol>
+        <div class="crew" aria-label="Действия смены">
+          <div class="crew-row"><span class="avatar" aria-hidden="true">Д</span><span class="crew-name">Диспетчер</span><button type="button" id="dispatcher" aria-disabled="true">Наблюдает</button></div>
+          <div class="crew-row"><span class="avatar" aria-hidden="true">И</span><span class="crew-name">Инженер</span><button type="button" id="engineer" aria-disabled="true">Готов</button></div>
+          <div class="crew-row"><span class="avatar" aria-hidden="true">Р</span><span class="crew-name">Работник НС</span><button type="button" id="worker" aria-disabled="true">На станции</button></div>
+        </div>
+      </section>
+
+      <section class="panel trend" aria-labelledby="trend-title">
+        <header class="panel-head"><h2 id="trend-title">Тренды SCADA</h2><span class="code desktop-label">ОКНО 60 С</span></header>
+        <div class="legend"><span class="legend-pressure">Давление, бар</span><span class="legend-flow">Расход, м³/ч</span><span class="legend-event">Событие</span></div>
+        <div class="graph"><canvas id="chart" role="img" aria-label="Тренды давления и расхода"></canvas></div>
+      </section>
+
+      <section class="panel journal" aria-labelledby="journal-title">
+        <header class="panel-head"><h2 id="journal-title">Журнал SIEM</h2><span id="alarm-count" class="code">Тревог: 0</span></header>
+        <ol id="events" tabindex="0" aria-label="События учения, последние сверху"></ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{"id": "N01", "timestamp": "2026-12-02T10:00:00+03:00", "site": "NS-01", "source": "vpn", "kind": "auth_failed", "actor": "engineer-demo"}
+{"id": "N02", "timestamp": "2026-12-02T10:01:00+03:00", "site": "NS-01", "source": "vpn", "kind": "auth_succeeded", "actor": "engineer-demo"}
+{"id": "N03", "timestamp": "2026-12-02T10:03:00+03:00", "site": "NS-01", "source": "change_registry", "kind": "window_open", "actor": "engineer-demo", "change": "CH-01"}
+{"id": "N04", "timestamp": "2026-12-02T10:04:00+03:00", "site": "NS-01", "source": "scada", "kind": "config_changed", "actor": "engineer-demo", "change": "CH-01"}
+{"id": "N05", "timestamp": "2026-12-02T10:05:00+03:00", "site": "NS-01", "source": "change_registry", "kind": "window_closed", "change": "CH-01"}
+{"id": "N06", "timestamp": "2026-12-02T10:06:00+03:00", "site": "NS-01", "source": "link", "kind": "down", "channel": "primary"}
+{"id": "N07", "timestamp": "2026-12-02T10:07:00+03:00", "site": "NS-01", "source": "link", "kind": "up", "channel": "primary"}
+{"id": "E01", "timestamp": "2026-12-02T10:10:00+03:00", "site": "NS-01", "source": "vpn", "kind": "auth_failed", "actor": "contractor-demo"}
+{"id": "E02", "timestamp": "2026-12-02T10:11:00+03:00", "site": "NS-01", "source": "vpn", "kind": "auth_failed", "actor": "contractor-demo"}
+{"id": "E03", "timestamp": "2026-12-02T10:12:00+03:00", "site": "NS-01", "source": "vpn", "kind": "auth_failed", "actor": "contractor-demo"}
+{"id": "E04", "timestamp": "2026-12-02T10:13:00+03:00", "site": "NS-01", "source": "vpn", "kind": "auth_succeeded", "actor": "contractor-demo"}
+{"id": "E05", "timestamp": "2026-12-02T10:14:00+03:00", "site": "NS-01", "source": "scada", "kind": "config_changed", "actor": "contractor-demo", "change": "CH-02"}
+{"id": "E06", "timestamp": "2026-12-02T10:15:00+03:00", "site": "NS-01", "source": "link", "kind": "down", "channel": "primary"}
+{"id": "E07", "timestamp": "2026-12-02T10:15:25+03:00", "site": "NS-01", "source": "link", "kind": "down", "channel": "backup"}
+{"id": "E08", "timestamp": "2026-12-02T10:16:00+03:00", "site": "NS-01", "source": "scada", "kind": "telemetry_stale"}
+{"id": "E09", "timestamp": "2026-12-02T10:16:30+03:00", "site": "NS-01", "source": "scada", "kind": "telemetry_stale"}
+{"id": "E10", "timestamp": "2026-12-02T10:20:00+03:00", "site": "NS-01", "source": "link", "kind": "up", "channel": "backup"}
+{"id": "E11", "timestamp": "2026-12-02T10:20:30+03:00", "site": "NS-01", "source": "scada", "kind": "telemetry_fresh", "via": "backup"}
